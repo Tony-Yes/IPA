@@ -1,4 +1,4 @@
-name: Update MoviePilot source
+name: Update IPA source
 on:
   workflow_dispatch:
   schedule:
@@ -18,23 +18,30 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Run updater tests
+        timeout-minutes: 3
         run: python -m unittest -v
-      - name: Fetch release and verify IPA
+      - name: Fetch releases and verify IPAs
+        timeout-minutes: 30
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python update.py
+        run: python -u update.py
       - name: Commit source changes
         run: |
           if [ -n "$(git status --porcelain -- source.json)" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add source.json
-            git commit -m 'Update MoviePilot release feed'
+            git commit -m 'Update IPA release feed'
             git push origin HEAD:main
+          else
+            echo 'No source changes; nothing to commit.'
           fi
