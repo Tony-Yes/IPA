@@ -5,18 +5,56 @@ import os
 import plistlib
 import re
 import urllib.request
+import urllib.error
+import http.client
+import socket
+import time
 import zipfile
 from pathlib import Path
 
-REPO = 'jxxghp/MoviePilot-App'
 ROOT = Path(__file__).resolve().parent
+RETRY_STATUSES = {408, 429, 500, 502, 503, 504}
+
 
 def fetch(url):
-    headers = {'User-Agent': 'MoviePilot-source-updater'}
+    """Retry transient failures only; never retry bad IPA/checksum data."""
+    headers = {'User-Agent': 'IPA-source-updater'}
     if url.startswith('https://api.github.com/') and os.getenv('GITHUB_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as response:
-        return response.read()
+    for attempt in range(3):
+        delay = 2 ** attempt
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            retry = exc.code in RETRY_STATUSES
+            # GitHub rate limiting may return 403 rather than 429.
+            retry = retry or (exc.code == 403 and (
+                exc.headers.get('X-RateLimit-Remaining') == '0'
+                or exc.headers.get('Retry-After') is not None))
+            retry_after = exc.headers.get('Retry-After', '')
+            if retry_after.isdigit():
+                delay = min(60, max(delay, int(retry_after)))
+            exc.close()
+            if not retry or attempt == 2:
+                raise
+        except (urllib.error.URLError, socket.timeout, ConnectionError,
+                http.client.IncompleteRead, http.client.RemoteDisconnected):
+            if attempt == 2:
+                raise
+        print(f'Network retry {attempt + 1}/2 in {delay}s', flush=True)
+        time.sleep(delay)
+
+
+def write_summary(results, status):
+    text = '\n'.join(['## IPA source update', f'Status: {status}', '', *results]) + '\n'
+    print(text, flush=True)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        try:
+            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
+                report.write(text)
+        except OSError as exc:
+            print(f'::warning::Could not write job summary: {exc}')
 
 
 def build_entry(config):
@@ -53,6 +91,11 @@ def build_entry(config):
             raise RuntimeError('Expected one main app Info.plist')
         info = plistlib.loads(archive.read(paths[0]))
     version = str(info['CFBundleShortVersionString'])
+    # Never infer a version/build from the release tag or asset filename.
+    build = info.get('CFBundleVersion')
+    build = str(build) if build is not None else None
+    if not build:
+        print(f"::warning::{config['name']}: IPA has no CFBundleVersion; buildVersion omitted")
     date = release['published_at']
     icon = config['icon_url']
     entry = {
@@ -67,12 +110,14 @@ def build_entry(config):
         'size': len(data),
         'versions': [{
             'version': version, 'date': date,
+            **({'buildVersion': build} if build else {}),
             'downloadURL': asset['browser_download_url'], 'size': len(data),
             **({'minOSVersion': info['MinimumOSVersion']} if info.get('MinimumOSVersion') else {})
         }]
     }
     print(json.dumps({'name': config['name'], 'tag': release['tag_name'],
-                      'version': version, 'bundleIdentifier': info['CFBundleIdentifier'],
+                      'version': version, 'buildVersion': build,
+                      'bundleIdentifier': info['CFBundleIdentifier'],
                       'size': len(data), 'sha256': digest, 'checksumVerified': verified}))
     return entry
 
@@ -84,16 +129,26 @@ def main():
     old = {app['name']: app for app in previous['apps']}
     entries = []
     failures = []
+    results = []
     for config in configs:
+        print(f"Checking {config['name']}...", flush=True)
         try:
-            entries.append(build_entry(config))
+            entry = build_entry(config)
+            entries.append(entry)
+            current = entry.get('versions', [{}])[0]
+            results.append(f"- {config['name']}: OK — {entry['version']} "
+                           f"(build {current.get('buildVersion', 'unknown')})")
         except Exception as exc:
             failures.append(config['name'])
             print(f"::warning::{config['name']}: {exc}")
             if config['name'] not in old:
+                results.append(f"- {config['name']}: FAILED — no previous entry")
+                write_summary(results, 'FAILED; source left unchanged')
                 raise RuntimeError(f"No previous entry for {config['name']}; source left unchanged") from exc
             entries.append(old[config['name']])
+            results.append(f"- {config['name']}: FALLBACK — previous entry retained")
     if len(failures) == len(configs):
+        write_summary(results, 'FAILED; source left unchanged')
         raise RuntimeError('All app updates failed; source left unchanged')
     source = {
         'name': 'IPA',
@@ -103,8 +158,9 @@ def main():
     }
     target = ROOT / 'source.json'
     tmp = ROOT / 'source.json.tmp'
-    tmp.write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n')
+    tmp.write_text(json.dumps(source, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     tmp.replace(target)
+    write_summary(results, f"{len(configs) - len(failures)} OK, {len(failures)} fallback; source saved")
 
 
 if __name__ == '__main__':
