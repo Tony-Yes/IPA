@@ -9,17 +9,17 @@
       "developerName": "jxxghp",
       "localizedDescription": "MoviePilot 官方 iPhone 和 iPad 客户端。连接自己的 MoviePilot 服务，即可搜索影视、管理追剧订阅和下载任务。GitHub 发布的 IPA 需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/jxxghp/MoviePilot-App/main/ios/MoviePilot/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-      "version": "2.0.14",
-      "versionDate": "2026-11-29T05:18:21Z",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.14/MoviePilot-2.0.14-ios-unsigned.ipa",
-      "size": 52202591,
+      "version": "2.0.16",
+      "versionDate": "2026-11-29T15:01:52Z",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.16/MoviePilot-2.0.16-ios-unsigned.ipa",
+      "size": 52233186,
       "versions": [
         {
-          "version": "2.0.14",
-          "date": "2026-11-29T05:18:21Z",
-          "buildVersion": "34",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.14/MoviePilot-2.0.14-ios-unsigned.ipa",
-          "size": 52202591,
+          "version": "2.0.16",
+          "date": "2026-11-29T15:01:52Z",
+          "buildVersion": "36",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.16/MoviePilot-2.0.16-ios-unsigned.ipa",
+          "size": 52233186,
           "minOSVersion": "16.0"
         }
       ]
@@ -93,17 +93,17 @@
       "developerName": "zxsos",
       "localizedDescription": "跨平台短剧客户端，支持导入视频源、收藏和局域网同步。GitHub iOS IPA 需重新签名后侧载。",
       "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/ios/AppIcon-512@2x.png",
-      "version": "3.2.0",
-      "versionDate": "2026-11-28T14:12:09Z",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-      "size": 5320793,
+      "version": "3.2.1",
+      "versionDate": "2026-11-29T15:39:47Z",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+      "size": 5324985,
       "versions": [
         {
-          "version": "3.2.0",
-          "date": "2026-11-28T14:12:09Z",
-          "buildVersion": "3.2.0",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.0/HGhubX_3.2.0_ios.ipa",
-          "size": 5320793,
+          "version": "3.2.1",
+          "date": "2026-11-29T15:39:47Z",
+          "buildVersion": "3.2.1",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.2.1/HGhubX_3.2.1_ios.ipa",
+          "size": 5324985,
           "minOSVersion": "15.0"
         }
       ]
