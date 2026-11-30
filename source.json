@@ -115,16 +115,16 @@
       "localizedDescription": "基于 MeloX 独立维护的开源第三方网易云音乐播放器，支持 iOS 和 Apple Watch。GitHub 提供未签名 IPA，需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/AritxOnly/MeloX-Overtone/main/MeloX/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "version": "1.4.1",
-      "versionDate": "2026-11-28T02:38:08Z",
-      "downloadURL": "https://github.com/AritxOnly/MeloX-Overtone/releases/download/v1.4.1.8/MeloX-Overtone-v1.4.1.8-unsigned.ipa",
-      "size": 37604905,
+      "versionDate": "2026-11-30T08:22:44Z",
+      "downloadURL": "https://github.com/AritxOnly/MeloX-Overtone/releases/download/v1.4.1.13/MeloX-Overtone-v1.4.1.13-unsigned.ipa",
+      "size": 38367421,
       "versions": [
         {
           "version": "1.4.1",
-          "date": "2026-11-28T02:38:08Z",
-          "buildVersion": "8",
-          "downloadURL": "https://github.com/AritxOnly/MeloX-Overtone/releases/download/v1.4.1.8/MeloX-Overtone-v1.4.1.8-unsigned.ipa",
-          "size": 37604905,
+          "date": "2026-11-30T08:22:44Z",
+          "buildVersion": "13",
+          "downloadURL": "https://github.com/AritxOnly/MeloX-Overtone/releases/download/v1.4.1.13/MeloX-Overtone-v1.4.1.13-unsigned.ipa",
+          "size": 38367421,
           "minOSVersion": "26.0"
         }
       ]
