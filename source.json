@@ -9,17 +9,17 @@
       "developerName": "jxxghp",
       "localizedDescription": "MoviePilot 官方 iPhone 和 iPad 客户端。连接自己的 MoviePilot 服务，即可搜索影视、管理追剧订阅和下载任务。GitHub 发布的 IPA 需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/jxxghp/MoviePilot-App/main/ios/MoviePilot/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-      "version": "2.0.18",
-      "versionDate": "2026-11-30T23:03:38Z",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.18/MoviePilot-2.0.18-ios-unsigned.ipa",
-      "size": 52383706,
+      "version": "2.1.0",
+      "versionDate": "2026-12-02T23:36:18Z",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
+      "size": 53444096,
       "versions": [
         {
-          "version": "2.0.18",
-          "date": "2026-11-30T23:03:38Z",
-          "buildVersion": "45",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.0.18/MoviePilot-2.0.18-ios-unsigned.ipa",
-          "size": 52383706,
+          "version": "2.1.0",
+          "date": "2026-12-02T23:36:18Z",
+          "buildVersion": "46",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.0/MoviePilot-2.1.0-ios-unsigned.ipa",
+          "size": 53444096,
           "minOSVersion": "16.0"
         }
       ]
