@@ -9,17 +9,17 @@
       "developerName": "jxxghp",
       "localizedDescription": "MoviePilot 官方 iPhone 和 iPad 客户端。连接自己的 MoviePilot 服务，即可搜索影视、管理追剧订阅和下载任务。GitHub 发布的 IPA 需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/jxxghp/MoviePilot-App/main/ios/MoviePilot/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-      "version": "2.1.1",
-      "versionDate": "2026-12-05T23:12:45Z",
-      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
-      "size": 53676485,
+      "version": "2.1.2",
+      "versionDate": "2026-12-06T09:23:56Z",
+      "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
+      "size": 53718920,
       "versions": [
         {
-          "version": "2.1.1",
-          "date": "2026-12-05T23:12:45Z",
-          "buildVersion": "47",
-          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.1/MoviePilot-2.1.1-ios-unsigned.ipa",
-          "size": 53676485,
+          "version": "2.1.2",
+          "date": "2026-12-06T09:23:56Z",
+          "buildVersion": "48",
+          "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.1.2/MoviePilot-2.1.2-ios-unsigned.ipa",
+          "size": 53718920,
           "minOSVersion": "16.0"
         }
       ]
@@ -30,17 +30,17 @@
       "developerName": "Bartuzen",
       "localizedDescription": "免费开源的 qBittorrent 远程管理客户端。可连接多台服务器，通过磁力链接或种子文件添加下载，并查看进度、暂停或恢复任务。GitHub 发布的 iOS IPA 需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/Bartuzen/qBitController/master/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png",
-      "version": "2.3.0",
-      "versionDate": "2026-12-04T20:16:39Z",
-      "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.0/qbitcontroller-2.3.0-ios.ipa",
-      "size": 18306966,
+      "version": "2.3.1",
+      "versionDate": "2026-12-06T13:32:53Z",
+      "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.1/qbitcontroller-2.3.1-ios.ipa",
+      "size": 18334708,
       "versions": [
         {
-          "version": "2.3.0",
-          "date": "2026-12-04T20:16:39Z",
-          "buildVersion": "30",
-          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.0/qbitcontroller-2.3.0-ios.ipa",
-          "size": 18306966,
+          "version": "2.3.1",
+          "date": "2026-12-06T13:32:53Z",
+          "buildVersion": "31",
+          "downloadURL": "https://github.com/Bartuzen/qBitController/releases/download/v2.3.1/qbitcontroller-2.3.1-ios.ipa",
+          "size": 18334708,
           "minOSVersion": "14.0"
         }
       ]
@@ -93,17 +93,17 @@
       "developerName": "zxsos",
       "localizedDescription": "跨平台短剧客户端，支持导入视频源、收藏和局域网同步。GitHub iOS IPA 需重新签名后侧载。",
       "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/ios/AppIcon-512@2x.png",
-      "version": "3.5.3",
-      "versionDate": "2026-12-06T06:48:32Z",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.3/HGhubX_3.5.3_ios.ipa",
-      "size": 6108530,
+      "version": "3.5.7",
+      "versionDate": "2026-12-06T17:36:13Z",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
+      "size": 6253778,
       "versions": [
         {
-          "version": "3.5.3",
-          "date": "2026-12-06T06:48:32Z",
-          "buildVersion": "3.5.3",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.3/HGhubX_3.5.3_ios.ipa",
-          "size": 6108530,
+          "version": "3.5.7",
+          "date": "2026-12-06T17:36:13Z",
+          "buildVersion": "3.5.7",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.5.7/HGhubX_3.5.7_ios.ipa",
+          "size": 6253778,
           "minOSVersion": "15.0"
         }
       ]
