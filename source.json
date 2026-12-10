@@ -93,17 +93,17 @@
       "developerName": "zxsos",
       "localizedDescription": "跨平台短剧客户端，支持导入视频源、收藏和局域网同步。GitHub iOS IPA 需重新签名后侧载。",
       "iconURL": "https://raw.githubusercontent.com/zxsos/HGhubX/main/src-tauri/icons/ios/AppIcon-512@2x.png",
-      "version": "3.7.0",
-      "versionDate": "2026-12-08T18:58:15Z",
-      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
-      "size": 6956906,
+      "version": "3.7.2",
+      "versionDate": "2026-12-09T17:21:06Z",
+      "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+      "size": 7395577,
       "versions": [
         {
-          "version": "3.7.0",
-          "date": "2026-12-08T18:58:15Z",
-          "buildVersion": "3.7.0",
-          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.0/HGhubX_3.7.0_ios.ipa",
-          "size": 6956906,
+          "version": "3.7.2",
+          "date": "2026-12-09T17:21:06Z",
+          "buildVersion": "3.7.2",
+          "downloadURL": "https://github.com/zxsos/HGhubX/releases/download/v3.7.2/HGhubX_3.7.2_ios.ipa",
+          "size": 7395577,
           "minOSVersion": "15.0"
         }
       ]
