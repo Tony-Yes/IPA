@@ -45,5 +45,13 @@
     "require_sha256sums": false,
     "icon_url": "https://raw.githubusercontent.com/AritxOnly/MeloX-Overtone/main/MeloX/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
     "description": "基于 MeloX 独立维护的开源第三方网易云音乐播放器，支持 iOS 和 Apple Watch。GitHub 提供未签名 IPA，需签名后安装。"
+  },
+  {
+    "name": "Hentai Park",
+    "repo": "twobirdsfly/Hentai-Park",
+    "asset_pattern": "^HentaiPark-[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9]+)?-ios-arm64-unsigned\\.ipa$",
+    "require_sha256sums": false,
+    "icon_url": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+    "description": "跨平台图集、视频、音声、小说与游戏资源聚合客户端，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。GitHub 提供未签名 IPA，需签名后安装。"
   }
 ]
