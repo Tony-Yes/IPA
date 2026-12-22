@@ -170,6 +170,27 @@
           "minOSVersion": "17.0"
         }
       ]
+    },
+    {
+      "name": "EasyTier",
+      "bundleIdentifier": "cn.easytier",
+      "developerName": "EasyTier",
+      "localizedDescription": "EasyTier 官方原生 iOS 去中心化组网 VPN 客户端（Nightly TrollStore 巨魔构建版，含 Network Extension 权限，建议巨魔安装或直接从非国区 App Store 下载）。",
+      "iconURL": "https://raw.githubusercontent.com/EasyTier/EasyTier-iOS/main/EasyTier/AppIcon.icon/Assets/icon.png",
+      "version": "1.3.1",
+      "versionDate": "2026-07-24T14:51:19Z",
+      "downloadURL": "https://github.com/EasyTier/EasyTier-iOS/releases/download/nightly/EasyTier-nightly-trollstore.ipa",
+      "size": 30098234,
+      "versions": [
+        {
+          "version": "1.3.1",
+          "date": "2026-07-24T14:51:19Z",
+          "buildVersion": "27",
+          "downloadURL": "https://github.com/EasyTier/EasyTier-iOS/releases/download/nightly/EasyTier-nightly-trollstore.ipa",
+          "size": 30098234,
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "news": []

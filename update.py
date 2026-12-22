@@ -59,7 +59,10 @@ def write_summary(results, status):
 
 def build_entry(config):
     repo = config['repo']
-    release = json.loads(fetch(f'https://api.github.com/repos/{repo}/releases/latest'))
+    if config.get('release_tag'):
+        release = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases/tags/{config['release_tag']}"))
+    else:
+        release = json.loads(fetch(f'https://api.github.com/repos/{repo}/releases/latest'))
     candidates = [a for a in release['assets'] if re.fullmatch(config['asset_pattern'], a['name'])]
     if len(candidates) != 1:
         raise RuntimeError(f'Expected exactly one unsigned IPA, got {len(candidates)}')
