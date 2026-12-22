@@ -63,6 +63,61 @@ jobs:
           echo "commit=${COMMIT}" >> "$GITHUB_OUTPUT"
           echo "Detected Orange Cloud v${VERSION} (build ${BUILD}, commit ${COMMIT})"
 
+      - name: Patch 4 oversized SwiftUI bodies for Swift 6.3 type-checker
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          base = Path("orange-cloud/apps/ios/Orange Cloud/Orange Cloud")
+          specs = [
+              (
+                  "Views/Storage/R2ObjectListView.swift",
+                  [
+                      "        .background { SkyBackground() }",
+                      "        .sheet(item: $selectedObject)",
+                      "        .confirmationDialog(",
+                  ],
+              ),
+              (
+                  "Views/WAF/WAFRuleListView.swift",
+                  [
+                      "        .background { SkyBackground() }",
+                      "        .confirmationDialog(",
+                  ],
+              ),
+              (
+                  "Views/Workers/WorkerSecretsView.swift",
+                  [
+                      "        .background { SkyBackground() }",
+                      "        .confirmationDialog(",
+                  ],
+              ),
+              (
+                  "Views/Zones/ZoneDetailView.swift",
+                  [
+                      "        .background { SkyBackground() }",
+                      "        .confirmationDialog(",
+                      "        .sheet(isPresented: $showPurgeSheet)",
+                  ],
+              ),
+          ]
+
+          for rel, anchors in specs:
+              p = base / rel
+              src = p.read_text(encoding="utf-8")
+              body_decl = "    var body: some View {"
+              assert body_decl in src, f"Missing body decl in {rel}"
+              src = src.replace(body_decl, "    private var _ciBody0: some View {", 1)
+              for idx, anchor in enumerate(anchors):
+                  assert anchor in src, f"Missing anchor {anchor!r} in {rel}"
+                  prev = f"_ciBody{idx}"
+                  nxt = "var body: some View {" if idx == len(anchors) - 1 else f"private var _ciBody{idx + 1}: some View {{"
+                  replacement = f"    }}\n\n    {nxt}\n        {prev}\n{anchor}"
+                  src = src.replace(anchor, replacement, 1)
+              p.write_text(src, encoding="utf-8")
+              print(f"Patched {rel} into {len(anchors) + 1} sub-views")
+          PY
+
       - name: Build unsigned iOS app with OPENSOURCE_UNLOCKED
         run: |
           xcodebuild \
