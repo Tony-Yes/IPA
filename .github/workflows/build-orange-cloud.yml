@@ -1,0 +1,117 @@
+name: Build Orange Cloud iOS IPA (OPENSOURCE_UNLOCKED)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Upstream chen2he/orange-cloud branch or tag'
+        required: false
+        default: 'main'
+      publish_release:
+        description: 'Publish unsigned IPA to a GitHub Release on this repo'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-orange-cloud
+  cancel-in-progress: false
+
+jobs:
+  build-ios:
+    runs-on: macos-26
+    timeout-minutes: 45
+
+    steps:
+      - name: Check Xcode version
+        run: xcodebuild -version
+
+      - name: Checkout upstream chen2he/orange-cloud
+        uses: actions/checkout@v4
+        with:
+          repository: chen2he/orange-cloud
+          ref: ${{ inputs.ref || 'main' }}
+          fetch-depth: 1
+          path: orange-cloud
+
+      - name: Read app version from project.pbxproj
+        id: meta
+        run: |
+          PBX="orange-cloud/apps/ios/Orange Cloud/Orange Cloud.xcodeproj/project.pbxproj"
+          VERSION=$(grep -m1 'MARKETING_VERSION = ' "$PBX" | sed -E 's/.*= ([^;]+);.*/\1/' | tr -d '[:space:]')
+          BUILD=$(grep -m1 'CURRENT_PROJECT_VERSION = ' "$PBX" | sed -E 's/.*= ([^;]+);.*/\1/' | tr -d '[:space:]')
+          COMMIT=$(git -C orange-cloud rev-parse --short HEAD)
+          echo "version=${VERSION:-0.0.0}" >> "$GITHUB_OUTPUT"
+          echo "build=${BUILD:-1}" >> "$GITHUB_OUTPUT"
+          echo "commit=${COMMIT}" >> "$GITHUB_OUTPUT"
+          echo "Detected Orange Cloud v${VERSION} (build ${BUILD}, commit ${COMMIT})"
+
+      - name: Build unsigned iOS app with OPENSOURCE_UNLOCKED
+        run: |
+          xcodebuild \
+            -project "orange-cloud/apps/ios/Orange Cloud/Orange Cloud.xcodeproj" \
+            -scheme "Orange Cloud" \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath derived \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) OPENSOURCE_UNLOCKED' \
+            build
+
+      - name: Package unsigned IPA
+        id: pkg
+        run: |
+          APP_PATH=$(find derived/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: Built .app not found in derived/Build/Products/Release-iphoneos"
+            ls -la derived/Build/Products/ || true
+            exit 1
+          fi
+          echo "Found app bundle: $APP_PATH"
+
+          mkdir -p out/Payload
+          cp -R "$APP_PATH" out/Payload/
+          IPA_NAME="OrangeCloud-${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.build }}-ios-unsigned.ipa"
+          (cd out && zip -qry "../${IPA_NAME}" Payload)
+          shasum -a 256 "${IPA_NAME}" > "${IPA_NAME}.sha256"
+          ls -lh "${IPA_NAME}" "${IPA_NAME}.sha256"
+
+          echo "ipa_name=${IPA_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pkg.outputs.ipa_name }}
+          path: |
+            ${{ steps.pkg.outputs.ipa_name }}
+            ${{ steps.pkg.outputs.ipa_name }}.sha256
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.publish_release != false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="orange-cloud-v${{ steps.meta.outputs.version }}-b${{ steps.meta.outputs.build }}"
+          TITLE="Orange Cloud v${{ steps.meta.outputs.version }} (build ${{ steps.meta.outputs.build }}, OSS Unlocked)"
+          NOTES="Self-built unsigned iOS IPA from \`chen2he/orange-cloud\` (\`${{ steps.meta.outputs.commit }}\`) with \`OPENSOURCE_UNLOCKED\` enabled per the upstream AGPL-3.0 + Commons Clause README for personal non-commercial use."
+
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              "${{ steps.pkg.outputs.ipa_name }}" \
+              "${{ steps.pkg.outputs.ipa_name }}.sha256" \
+              --clobber \
+              --repo "${{ github.repository }}"
+          else
+            gh release create "$TAG" \
+              "${{ steps.pkg.outputs.ipa_name }}" \
+              "${{ steps.pkg.outputs.ipa_name }}.sha256" \
+              --title "$TITLE" \
+              --notes "$NOTES" \
+              --repo "${{ github.repository }}"
+          fi
