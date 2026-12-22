@@ -135,17 +135,17 @@
       "developerName": "twobirdsfly",
       "localizedDescription": "跨平台图集、视频、音声、小说与游戏资源聚合客户端，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。GitHub 提供未签名 IPA，需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "version": "0.18.0",
-      "versionDate": "2026-12-22T06:35:38Z",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
-      "size": 20669375,
+      "version": "0.18.1",
+      "versionDate": "2026-12-22T18:20:19Z",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.1/HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+      "size": 20988932,
       "versions": [
         {
-          "version": "0.18.0",
-          "date": "2026-12-22T06:35:38Z",
-          "buildVersion": "98",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
-          "size": 20669375,
+          "version": "0.18.1",
+          "date": "2026-12-22T18:20:19Z",
+          "buildVersion": "99",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.1/HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+          "size": 20988932,
           "minOSVersion": "15.0"
         }
       ]
