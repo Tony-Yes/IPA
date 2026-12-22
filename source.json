@@ -149,6 +149,27 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "name": "Orange Cloud",
+      "bundleIdentifier": "jiamin.chen.orange-cloud",
+      "developerName": "Tony-Yes",
+      "localizedDescription": "原生 Cloudflare iOS 管理客户端（DNS、Workers、Pages、R2、D1、KV、WAF、Tunnel 与流量分析）。由开源源码自编译，启用 OPENSOURCE_UNLOCKED 解锁全部 Pro 功能，未签名 IPA 需侧载安装。",
+      "iconURL": "https://raw.githubusercontent.com/chen2he/orange-cloud/main/apps/web/public/icons/icon-512.png",
+      "version": "2.2.0",
+      "versionDate": "2026-12-22T14:43:41Z",
+      "downloadURL": "https://github.com/Tony-Yes/IPA/releases/download/orange-cloud-v2.2.0-b57/OrangeCloud-2.2.0-57-ios-unsigned.ipa",
+      "size": 15741273,
+      "versions": [
+        {
+          "version": "2.2.0",
+          "date": "2026-12-22T14:43:41Z",
+          "buildVersion": "57",
+          "downloadURL": "https://github.com/Tony-Yes/IPA/releases/download/orange-cloud-v2.2.0-b57/OrangeCloud-2.2.0-57-ios-unsigned.ipa",
+          "size": 15741273,
+          "minOSVersion": "17.0"
+        }
+      ]
     }
   ],
   "news": []

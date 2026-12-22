@@ -53,5 +53,13 @@
     "require_sha256sums": false,
     "icon_url": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
     "description": "跨平台图集、视频、音声、小说与游戏资源聚合客户端，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。GitHub 提供未签名 IPA，需签名后安装。"
+  },
+  {
+    "name": "Orange Cloud",
+    "repo": "Tony-Yes/IPA",
+    "asset_pattern": "^OrangeCloud-[0-9]+\\.[0-9]+\\.[0-9]+-[0-9]+-ios-unsigned\\.ipa$",
+    "require_sha256sums": false,
+    "icon_url": "https://raw.githubusercontent.com/chen2he/orange-cloud/main/apps/web/public/icons/icon-512.png",
+    "description": "原生 Cloudflare iOS 管理客户端（DNS、Workers、Pages、R2、D1、KV、WAF、Tunnel 与流量分析）。由开源源码自编译，启用 OPENSOURCE_UNLOCKED 解锁全部 Pro 功能，未签名 IPA 需侧载安装。"
   }
 ]
