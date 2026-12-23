@@ -157,7 +157,6 @@ def main():
         'name': 'IPA',
         'identifier': 'community.moviepilot.github.source',
         'subtitle': 'Unofficial feed for official GitHub releases',
-        'iconURL': 'https://avatars.githubusercontent.com/u/72665660?v=4',
         'apps': entries, 'news': []
     }
     target = ROOT / 'source.json'
