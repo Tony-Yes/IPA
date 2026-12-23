@@ -191,6 +191,27 @@
           "minOSVersion": "16.0"
         }
       ]
+    },
+    {
+      "name": "全局高刷",
+      "bundleIdentifier": "com.yoroin.globalrefresh",
+      "developerName": "Yoroin",
+      "localizedDescription": "基于 iOS 画中画的全局高刷悬浮窗工具，可辅助解锁 ProMotion 120Hz 表现，支持自定义悬浮窗大小（可完全隐藏）、后台保活以及多悬浮窗共存。GitHub 提供未签名 IPA，需签名后安装。",
+      "iconURL": "https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png",
+      "version": "1.1.2",
+      "versionDate": "2026-11-20T10:21:33Z",
+      "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
+      "size": 7878284,
+      "versions": [
+        {
+          "version": "1.1.2",
+          "date": "2026-11-20T10:21:33Z",
+          "buildVersion": "2026112101",
+          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
+          "size": 7878284,
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ],
   "news": []

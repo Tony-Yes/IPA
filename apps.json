@@ -70,5 +70,13 @@
     "require_sha256sums": false,
     "icon_url": "https://raw.githubusercontent.com/EasyTier/EasyTier-iOS/main/EasyTier/AppIcon.icon/Assets/icon.png",
     "description": "EasyTier 官方原生 iOS 去中心化组网 VPN 客户端（Nightly TrollStore 巨魔构建版，含 Network Extension 权限，建议巨魔安装或直接从非国区 App Store 下载）。"
+  },
+  {
+    "name": "全局高刷",
+    "repo": "Yoroin/GlobalRefresh-PiP",
+    "asset_pattern": "^GlobalRefresh_[0-9]+\\.[0-9]+\\.[0-9]+[a-zA-Z0-9.-]*_[0-9]+_unsigned\\.ipa$",
+    "require_sha256sums": true,
+    "icon_url": "https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png",
+    "description": "基于 iOS 画中画的全局高刷悬浮窗工具，可辅助解锁 ProMotion 120Hz 表现，支持自定义悬浮窗大小（可完全隐藏）、后台保活以及多悬浮窗共存。GitHub 提供未签名 IPA，需签名后安装。"
   }
 ]
