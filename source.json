@@ -212,6 +212,27 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "name": "WQFiles",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "localizedDescription": "iOS 15–27 免越狱文件管理器、应用数据管理与缓存清理工具（支持应用数据浏览、备份恢复与缓存清理，基于 worse_query / hotd0g 沙盒逃逸）。GitHub 提供未签名 IPA，需签名后安装。",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+      "version": "0.9.95",
+      "versionDate": "2026-12-28T20:18:21Z",
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+      "size": 4448155,
+      "versions": [
+        {
+          "version": "0.9.95",
+          "date": "2026-12-28T20:18:21Z",
+          "buildVersion": "164",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "size": 4448155,
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ],
   "news": []

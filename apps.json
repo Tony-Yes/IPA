@@ -78,5 +78,13 @@
     "require_sha256sums": true,
     "icon_url": "https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png",
     "description": "基于 iOS 画中画的全局高刷悬浮窗工具，可辅助解锁 ProMotion 120Hz 表现，支持自定义悬浮窗大小（可完全隐藏）、后台保活以及多悬浮窗共存。GitHub 提供未签名 IPA，需签名后安装。"
+  },
+  {
+    "name": "WQFiles",
+    "repo": "kolbicz/WQFiles",
+    "asset_pattern": "^WQFiles\\.ipa$",
+    "require_sha256sums": false,
+    "icon_url": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+    "description": "iOS 15–27 免越狱文件管理器、应用数据管理与缓存清理工具（支持应用数据浏览、备份恢复与缓存清理，基于 worse_query / hotd0g 沙盒逃逸）。GitHub 提供未签名 IPA，需签名后安装。"
   }
 ]
