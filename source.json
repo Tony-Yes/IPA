@@ -12,14 +12,14 @@
       "version": "2.2.2",
       "versionDate": "2026-12-28T23:56:38Z",
       "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-unsigned.ipa",
-      "size": 35094180,
+      "size": 35049568,
       "versions": [
         {
           "version": "2.2.2",
           "date": "2026-12-28T23:56:38Z",
           "buildVersion": "61",
           "downloadURL": "https://github.com/jxxghp/MoviePilot-App/releases/download/v2.2.2/MoviePilot-2.2.2-ios-unsigned.ipa",
-          "size": 35094180,
+          "size": 35049568,
           "minOSVersion": "17.4"
         }
       ]
@@ -135,17 +135,17 @@
       "developerName": "twobirdsfly",
       "localizedDescription": "跨平台图集、视频、音声、小说与游戏资源聚合客户端，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。GitHub 提供未签名 IPA，需签名后安装。",
       "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/main/clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
-      "version": "0.19.2",
-      "versionDate": "2026-12-31T02:48:13Z",
-      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
-      "size": 22833955,
+      "version": "0.20.0",
+      "versionDate": "2026-12-31T19:03:11Z",
+      "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+      "size": 23413798,
       "versions": [
         {
-          "version": "0.19.2",
-          "date": "2026-12-31T02:48:13Z",
-          "buildVersion": "107",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
-          "size": 22833955,
+          "version": "0.20.0",
+          "date": "2026-12-31T19:03:11Z",
+          "buildVersion": "109",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+          "size": 23413798,
           "minOSVersion": "15.0"
         }
       ]
